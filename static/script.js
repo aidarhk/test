@@ -319,3 +319,33 @@ recordButton.addEventListener("click", async () => {
 });
 
 restoreHistory();
+
+
+// Декоративные элементы нового интерфейса: эти разделы пока демонстрационные.
+let toastTimer;
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+document.querySelectorAll("[data-placeholder]").forEach((button) => {
+    button.addEventListener("click", () => {
+        showToast("«" + button.dataset.placeholder + "» — скоро появится. Пока это демонстрационный раздел.");
+    });
+});
+
+document.querySelectorAll("[data-prompt]").forEach((button) => {
+    button.addEventListener("click", () => {
+        input.value = button.dataset.prompt;
+        input.focus();
+    });
+});
+
+document.getElementById("new-chat")?.addEventListener("click", () => {
+    showToast("Создание отдельных диалогов появится в следующем обновлении.");
+    input.focus();
+});
