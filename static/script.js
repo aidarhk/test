@@ -5,8 +5,8 @@ const button = form.querySelector("button");
 
 function addMessage(text, type) {
     const p = document.createElement("p");
-    p.className = type;          // "user" или "chat"
-    p.textContent = text;        // textContent защищает от XSS
+    p.className = type;
+    p.textContent = text;
     messages.appendChild(p);
     messages.scrollTop = messages.scrollHeight;
     return p;
@@ -16,6 +16,24 @@ function setLoading(isLoading) {
     input.disabled = isLoading;
     button.disabled = isLoading;
     if (!isLoading) input.focus();
+}
+
+async function restoreHistory() {
+    try {
+        const res = await fetch("/history");
+        if (!res.ok) throw new Error("Не удалось загрузить историю");
+
+        const data = await res.json();
+        if (Array.isArray(data.messages) && data.messages.length > 0) {
+            messages.replaceChildren();
+            data.messages.forEach((message) => {
+                const type = message.role === "user" ? "user" : "chat";
+                addMessage(message.content, type);
+            });
+        }
+    } catch (err) {
+        console.error("Ошибка загрузки истории:", err);
+    }
 }
 
 form.addEventListener("submit", async (e) => {
@@ -38,10 +56,7 @@ form.addEventListener("submit", async (e) => {
         });
 
         const data = await res.json();
-
-        if (!res.ok) {
-            throw new Error(data.error || "Ошибка сервера");
-        }
+        if (!res.ok) throw new Error(data.error || "Ошибка сервера");
 
         pending.textContent = data.response;
     } catch (err) {
@@ -51,3 +66,5 @@ form.addEventListener("submit", async (e) => {
         messages.scrollTop = messages.scrollHeight;
     }
 });
+
+restoreHistory();
