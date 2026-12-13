@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3">
 </head>
 <body>
     <main class="app-shell">
@@ -53,18 +53,27 @@
 
             <div class="composer-wrap">
                 <form id="chat-form" class="composer">
-                    <input type="text" id="text" name="text" placeholder="Напиши сообщение..." autocomplete="off" aria-label="Твоё сообщение" required>
-                    <button type="submit" aria-label="Отправить сообщение" title="Отправить">
+                    <input type="text" id="text" name="text" placeholder="Напиши сообщение..." autocomplete="off" aria-label="Твоё сообщение">
+                    <button class="record-button" type="button" id="record-button" aria-label="Записать голосовое сообщение" title="Записать голосовое сообщение">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <button class="send-button" type="submit" aria-label="Отправить сообщение" title="Отправить">
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M21 3 10.8 13.2M21 3l-6.5 18-3.7-7.8L3 9.5 21 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </button>
                 </form>
-                <p class="hint">Enter — отправить сообщение</p>
+                <p class="hint" id="voice-status" aria-live="polite">Enter — отправить · Нажми на микрофон, чтобы надиктовать сообщение</p>
             </div>
         </section>
         <footer class="page-footer">Сделано для хороших разговоров <span>✦</span></footer>
     </main>
-    <script src="{{ url_for('static', filename='script.js') }}?v=2"></script>
+    <script>
+        window.GIGAAM_WS_URL = {{ gigaam_ws_url | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='script.js') }}?v=3"></script>
 </body>
 </html>
