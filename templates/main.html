@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Чат</title>
+</head>
+<body>
+    <h1>твой лучший друг</h1>
+    <div>
+        <div id="messages">
+            <p class="chat">Привет!</p>
+        </div>
+        <form id="chat-form">
+            <input type="text" id="text" name="text" autocomplete="off" required>
+            <button type="submit">📨</button>
+        </form>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
