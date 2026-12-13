@@ -11,8 +11,9 @@ from flask import request, Flask, jsonify, render_template
 
 app = Flask(__name__)
 
-OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
-MODEL_NAME = "qwen2.5:3b"
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434/api/chat")
+MODEL_NAME = os.environ.get("MODEL_NAME", "qwen2.5:3b")
+GIGAAM_WS_URL = os.environ.get("GIGAAM_WS_URL", "ws://127.0.0.1:8013/ws/asr/ctc")
 HISTORY_FILE = Path(__file__).with_name("history.json")
 history_lock = threading.Lock()
 
@@ -50,7 +51,7 @@ def save_history(history):
 @app.route("/")
 @app.route("/index")
 def main():
-    return render_template("main.html")
+    return render_template("main.html", gigaam_ws_url=GIGAAM_WS_URL)
 
 
 @app.route("/history", methods=["GET"])
