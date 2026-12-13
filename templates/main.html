@@ -1,79 +1,99 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f7fb">
-    <meta name="description" content="Личный чат с искусственным интеллектом">
-    <title>Твой лучший друг — AI чат</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="Личный AI-ассистент — пространство для идей и разговоров">
+  <title>Orbit — AI workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=4">
 </head>
 <body>
-    <main class="app-shell">
-        <header class="topbar">
-            <a class="brand" href="/" aria-label="На главную">
-                <span class="brand-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                        <path d="M12 3.2 14.2 9.8 20.8 12l-6.6 2.2L12 20.8l-2.2-6.6L3.2 12l6.6-2.2L12 3.2Z" fill="currentColor"/>
-                        <path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z" fill="currentColor" opacity=".65"/>
-                    </svg>
-                </span>
-                <span class="brand-copy">
-                    <strong>мой AI друг</strong>
-                    <small>личный чат</small>
-                </span>
-            </a>
-            <div class="connection"><span class="status-dot"></span> На связи</div>
-        </header>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Orbit — главная">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 14.5 9.5 21.2 12l-6.7 2.5L12 21.2l-2.5-6.7L2.8 12l6.7-2.5L12 2.8Z" fill="currentColor"/><circle cx="19" cy="5" r="1.5" fill="currentColor"/></svg></span>
+        <span class="brand-name">orbit<span>.</span><small>AI WORKSPACE</small></span>
+      </a>
 
-        <section class="chat-card" aria-label="Чат с искусственным интеллектом">
-            <div class="chat-heading">
-                <div class="assistant-avatar" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                        <path d="M12 3.2 14.2 9.8 20.8 12l-6.6 2.2L12 20.8l-2.2-6.6L3.2 12l6.6-2.2L12 3.2Z" fill="currentColor"/>
-                    </svg>
-                </div>
-                <div>
-                    <h1>Твой лучший друг</h1>
-                    <p>Всегда готов поболтать</p>
-                </div>
-                <span class="model-tag">Qwen 2.5</span>
-            </div>
+      <button class="new-chat" id="new-chat" type="button"><span>＋</span> Новый диалог <kbd>⌘ K</kbd></button>
 
-            <div id="messages" class="messages" aria-live="polite" aria-label="Сообщения">
-                <div class="welcome">
-                    <div class="welcome-orb" aria-hidden="true">✦</div>
-                    <h2>Привет! 👋</h2>
-                    <p>Рад тебя видеть. О чём поговорим сегодня?</p>
-                </div>
-            </div>
+      <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <button class="nav-item active" type="button" data-section="Чат"><span class="nav-icon">◈</span>Чат <span class="nav-indicator"></span></button>
+        <button class="nav-item" type="button" data-placeholder="Библиотека"><span class="nav-icon">▤</span>Библиотека <span class="soon">SOON</span></button>
+        <button class="nav-item" type="button" data-placeholder="Исследования"><span class="nav-icon">⌕</span>Исследования <span class="soon">SOON</span></button>
+        <button class="nav-item" type="button" data-placeholder="Инструменты"><span class="nav-icon">✳</span>Инструменты <span class="soon">SOON</span></button>
+      </nav>
 
-            <div class="composer-wrap">
-                <form id="chat-form" class="composer">
-                    <input type="text" id="text" name="text" placeholder="Напиши сообщение..." autocomplete="off" aria-label="Твоё сообщение">
-                    <button class="record-button" type="button" id="record-button" aria-label="Записать голосовое сообщение" title="Записать голосовое сообщение">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/>
-                            <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                        </svg>
-                    </button>
-                    <button class="send-button" type="submit" aria-label="Отправить сообщение" title="Отправить">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M21 3 10.8 13.2M21 3l-6.5 18-3.7-7.8L3 9.5 21 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </form>
-                <p class="hint" id="voice-status" aria-live="polite">Enter — отправить · Нажми на микрофон, чтобы надиктовать сообщение</p>
+      <div class="nav-label recent-label">НЕДАВНЕЕ</div>
+      <div class="recent-list"><div class="recent-entry"><span>◌</span><span>Новая беседа</span><i></i></div><div class="recent-entry muted-entry"><span>◌</span><span>История появится здесь</span></div></div>
+
+      <div class="sidebar-spacer"></div>
+      <div class="upgrade-card">
+        <div class="upgrade-glow"></div><span class="upgrade-icon">✦</span>
+        <strong>Больше возможностей</strong>
+        <p>Умные инструменты для больших идей.</p>
+        <button type="button" data-placeholder="План Orbit Pro">Скоро появится <span>↗</span></button>
+      </div>
+      <button class="profile-button" type="button" data-placeholder="Профиль">
+        <span class="profile-avatar">A</span><span class="profile-copy"><strong>Мой профиль</strong><small>Личный аккаунт</small></span><span class="profile-more">···</span>
+      </button>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Рабочее пространство</span><b>/</b><strong>Чат</strong></div>
+        <div class="top-actions">
+          <div class="system-status"><span class="status-dot"></span> Все системы работают</div>
+          <button class="icon-button" type="button" aria-label="Уведомления" data-placeholder="Уведомления">♧<i class="notification-dot"></i></button>
+          <button class="avatar-small" type="button" aria-label="Профиль" data-placeholder="Профиль">A</button>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <div class="conversation-top">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> ТВОЙ AI-АССИСТЕНТ</div><h1>Давай создадим <span>что-то классное.</span></h1><p class="subtitle">Задавай вопросы, исследуй идеи или просто общайся.</p></div>
+          <div class="model-select"><span class="model-spark">✦</span><span><small>МОДЕЛЬ</small><strong>Qwen 2.5</strong></span><span class="chevron">⌄</span></div>
+        </div>
+
+        <div class="chat-stage">
+          <div id="messages" class="messages" aria-live="polite" aria-label="Сообщения">
+            <div class="welcome">
+              <div class="welcome-orb"><span>✳</span><i></i></div>
+              <div class="welcome-kicker">РАД ТЕБЯ ВИДЕТЬ</div>
+              <h2>С чего начнём?</h2>
+              <p>Я помогу разобраться в сложном, придумать новое<br class="desktop-break"> или превратить идею в план действий.</p>
+              <div class="prompt-grid">
+                <button class="prompt-card" type="button" data-prompt="Помоги придумать интересный проект на Python"><span class="prompt-icon violet">⌘</span><span><strong>Придумать проект</strong><small>Найти идею и вдохновение</small></span><b>↗</b></button>
+                <button class="prompt-card" type="button" data-prompt="Объясни сложную тему простыми словами"><span class="prompt-icon blue">◉</span><span><strong>Разобраться в теме</strong><small>Объяснение на примерах</small></span><b>↗</b></button>
+                <button class="prompt-card" type="button" data-prompt="Помоги написать и улучшить код"><span class="prompt-icon orange">⌁</span><span><strong>Написать код</strong><small>От идеи до реализации</small></span><b>↗</b></button>
+                <button class="prompt-card" type="button" data-prompt="Помоги составить план на неделю"><span class="prompt-icon green">◷</span><span><strong>Спланировать дела</strong><small>Структура и фокус</small></span><b>↗</b></button>
+              </div>
             </div>
-        </section>
-        <footer class="page-footer">Сделано для хороших разговоров <span>✦</span></footer>
+          </div>
+
+          <div class="composer-area">
+            <form id="chat-form" class="composer">
+              <button class="attach-button" type="button" aria-label="Прикрепить файл" data-placeholder="Загрузка файлов">＋</button>
+              <input type="text" id="text" name="text" placeholder="Спроси о чём угодно..." autocomplete="off" aria-label="Твоё сообщение">
+              <div class="composer-tools">
+                <button class="record-button" type="button" id="record-button" aria-label="Записать голосовое сообщение" title="Записать голосовое сообщение"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+                <button class="send-button" type="submit" aria-label="Отправить сообщение" title="Отправить"><svg viewBox="0 0 24 24" fill="none"><path d="M21 3 10.8 13.2M21 3l-6.5 18-3.7-7.8L3 9.5 21 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </form>
+            <div class="composer-meta"><span id="voice-status" aria-live="polite">AI может ошибаться — проверяй важную информацию.</span><span><kbd>Enter</kbd> отправить <i>·</i> <kbd>Shift + Enter</kbd> новая строка</span></div>
+          </div>
+        </div>
+        <footer class="workspace-footer"><span>ORBIT AI</span><span>Создан для твоих идей <b>✦</b></span></footer>
+      </section>
     </main>
-    <script>
-        window.GIGAAM_WS_URL = {{ gigaam_ws_url | tojson }};
-    </script>
-    <script src="{{ url_for('static', filename='script.js') }}?v=3"></script>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>window.GIGAAM_WS_URL = {{ gigaam_ws_url | tojson }};</script>
+  <script src="{{ url_for('static', filename='script.js') }}?v=4"></script>
 </body>
 </html>
