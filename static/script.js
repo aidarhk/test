@@ -16,6 +16,7 @@ let isFinishingRecording = false;
 let finalTranscriptResolver = null;
 
 function addMessage(text, type) {
+    messages.querySelector(".welcome")?.remove();
     const p = document.createElement("p");
     p.className = type;
     p.textContent = text;
