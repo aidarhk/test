@@ -263,3 +263,48 @@ button, input { font: inherit; }
     .composer-wrap { padding: 12px 13px 10px; }
     .model-tag { font-size: 10px; }
 }
+
+
+/* Голосовой ввод */
+.composer .record-button {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e6e8f1;
+    border-radius: 13px;
+    background: #fff;
+    color: #777f95;
+    cursor: pointer;
+    transition: color .18s, border-color .18s, background .18s, transform .18s;
+}
+.composer .record-button svg { width: 21px; height: 21px; }
+.composer .record-button:hover {
+    color: var(--accent);
+    border-color: #c9c4fa;
+    background: #f7f6ff;
+}
+.composer .record-button:disabled { cursor: wait; opacity: .55; }
+.composer .record-button.is-recording {
+    color: #fff;
+    border-color: #e65d72;
+    background: #e65d72;
+    box-shadow: 0 0 0 5px rgba(230, 93, 114, .12);
+    animation: recording-pulse 1.4s ease-in-out infinite;
+}
+.composer .send-button { margin-left: 0; }
+.hint { min-height: 15px; }
+@keyframes recording-pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(230, 93, 114, .12); }
+    50% { box-shadow: 0 0 0 8px rgba(230, 93, 114, .05); }
+}
+@media (max-width: 420px) {
+    .composer { gap: 7px; padding-left: 12px; }
+    .composer .record-button, .composer .send-button {
+        width: 39px;
+        height: 39px;
+        flex-basis: 39px;
+    }
+    .hint { font-size: 10px; }
+}
