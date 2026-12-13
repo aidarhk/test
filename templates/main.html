@@ -2,20 +2,69 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <title>Чат</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="Личный чат с искусственным интеллектом">
+    <title>Твой лучший друг — AI чат</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
 </head>
 <body>
-    <h1>твой лучший друг</h1>
-    <div>
-        <div id="messages">
-            <p class="chat">Привет!</p>
-        </div>
-        <form id="chat-form">
-            <input type="text" id="text" name="text" autocomplete="off" required>
-            <button type="submit">📨</button>
-        </form>
-    </div>
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <main class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="На главную">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3.2 14.2 9.8 20.8 12l-6.6 2.2L12 20.8l-2.2-6.6L3.2 12l6.6-2.2L12 3.2Z" fill="currentColor"/>
+                        <path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z" fill="currentColor" opacity=".65"/>
+                    </svg>
+                </span>
+                <span class="brand-copy">
+                    <strong>мой AI друг</strong>
+                    <small>личный чат</small>
+                </span>
+            </a>
+            <div class="connection"><span class="status-dot"></span> На связи</div>
+        </header>
+
+        <section class="chat-card" aria-label="Чат с искусственным интеллектом">
+            <div class="chat-heading">
+                <div class="assistant-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3.2 14.2 9.8 20.8 12l-6.6 2.2L12 20.8l-2.2-6.6L3.2 12l6.6-2.2L12 3.2Z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Твой лучший друг</h1>
+                    <p>Всегда готов поболтать</p>
+                </div>
+                <span class="model-tag">Qwen 2.5</span>
+            </div>
+
+            <div id="messages" class="messages" aria-live="polite" aria-label="Сообщения">
+                <div class="welcome">
+                    <div class="welcome-orb" aria-hidden="true">✦</div>
+                    <h2>Привет! 👋</h2>
+                    <p>Рад тебя видеть. О чём поговорим сегодня?</p>
+                </div>
+            </div>
+
+            <div class="composer-wrap">
+                <form id="chat-form" class="composer">
+                    <input type="text" id="text" name="text" placeholder="Напиши сообщение..." autocomplete="off" aria-label="Твоё сообщение" required>
+                    <button type="submit" aria-label="Отправить сообщение" title="Отправить">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M21 3 10.8 13.2M21 3l-6.5 18-3.7-7.8L3 9.5 21 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </form>
+                <p class="hint">Enter — отправить сообщение</p>
+            </div>
+        </section>
+        <footer class="page-footer">Сделано для хороших разговоров <span>✦</span></footer>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}?v=2"></script>
 </body>
 </html>
