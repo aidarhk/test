@@ -121,8 +121,10 @@ function connectToGigaAM() {
         const socket = new WebSocket(GIGAAM_WS_URL);
         asrSocket = socket;
         socket.binaryType = "arraybuffer";
+        let isConnected = false;
 
         const timeout = setTimeout(() => {
+            if (isConnected) return;
             reject(new Error("GigaAM не ответил. Проверь, запущен ли ASR-сервер."));
             socket.close();
         }, 20000);
@@ -139,6 +141,7 @@ function connectToGigaAM() {
 
             if (message.type === "ready") {
                 clearTimeout(timeout);
+                isConnected = true;
                 resolve(socket);
                 return;
             }
@@ -163,10 +166,20 @@ function connectToGigaAM() {
 
             if (message.type === "error") {
                 const error = new Error(message.message || "Ошибка распознавания GigaAM");
+
+                // Сервер может прислать ошибку ещё до ready (например, если нет свободных слотов).
+                if (!isConnected) {
+                    clearTimeout(timeout);
+                    reject(error);
+                    return;
+                }
+
                 if (finalTranscriptResolver) {
                     const resolver = finalTranscriptResolver;
                     finalTranscriptResolver = null;
                     resolver(Promise.reject(error));
+                } else {
+                    setVoiceStatus(error.message);
                 }
             }
         };
