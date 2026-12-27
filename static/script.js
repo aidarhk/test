@@ -14,6 +14,7 @@ let asrSocket = null;
 let isRecording = false;
 let isFinishingRecording = false;
 let finalTranscriptResolver = null;
+let finalizedTranscripts = [];
 
 function addMessage(text, type) {
     const p = document.createElement("p");
@@ -148,10 +149,15 @@ function connectToGigaAM() {
 
             if (message.type === "final") {
                 const transcript = (message.text || message.e2e || message.raw || "").trim();
+
+                // Сервер может завершить фразу сам после VAD-паузы.
+                // Сохраняем такие сегменты, даже если пользователь ещё записывает.
+                if (transcript) finalizedTranscripts.push(transcript);
+
                 if (finalTranscriptResolver) {
                     const resolver = finalTranscriptResolver;
                     finalTranscriptResolver = null;
-                    resolver(transcript);
+                    resolver(true);
                 }
             }
 
@@ -187,6 +193,7 @@ async function startRecording() {
     }
 
     setVoiceStatus("Подключаюсь к распознаванию...");
+    finalizedTranscripts = [];
     recordButton.disabled = true;
 
     try {
@@ -269,13 +276,16 @@ async function stopRecording() {
             setTimeout(() => {
                 if (finalTranscriptResolver === resolve) {
                     finalTranscriptResolver = null;
-                    resolve("");
+                    resolve(false);
                 }
             }, 30000);
         });
 
         asrSocket.send("flush");
-        const transcript = await transcriptPromise;
+        await transcriptPromise;
+
+        // Объединяем все фразы: и завершённые VAD-паузой, и последнюю по flush.
+        const transcript = finalizedTranscripts.join(" ").replace(/\\s+/g, " ").trim();
 
         if (!transcript) {
             throw new Error("Не удалось распознать речь. Попробуй сказать ещё раз.");
